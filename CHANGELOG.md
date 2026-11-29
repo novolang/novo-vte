@@ -4,6 +4,16 @@ Newest first.  Below `1.0.0` a breaking change bumps the **minor**
 number; see [Version numbers in the Orbit package
 registry](https://novo-lang.org/docs/registry/semver.html).
 
+## 0.5.2 — 2026-11-29
+
+No signature and no answer of 0.5.1 changed.
+
+### Changed
+
+- The grid module calls `int.clamp` where it held a private `clamp` and an
+  inline clamp of the scrollback view offset.
+- The floor is `novo >= 0.26.3`, the release that carries `int.clamp`.
+
 ## 0.5.1 — 2026-11-22
 
 The package has a repository of its own, https://github.com/novolang/novo-vte.

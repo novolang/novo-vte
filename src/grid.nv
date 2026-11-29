@@ -708,16 +708,6 @@ fn cells_blank(arr: Int, cell_idx: Int, blank_w0: Int, blank_w1: Int)
 
 // ── Cursor / SGR mutators ──────────────────────────────────────
 
-// Clamp a row to [0, rows-1] (used after parser-driven moves so
-// out-of-range CUP doesn't crash).
-fn clamp(v: Int, lo: Int, hi: Int) -> Int
-    if v < lo
-        lo
-    else if v > hi
-        hi
-    else
-        v
-
 // Move the cursor to (row, col), clamped into the grid.  0-indexed,
 // unlike the CUP escape sequence it backs, which counts from 1.  Clears
 // any pending right-margin wrap, as every explicit cursor move does.
@@ -727,8 +717,8 @@ pub fn grid_cursor_set(var g: Grid, row: Int, col: Int) -> Grid
     // saved wrap state would fire on the next print after a CUP
     // that landed at col cols-1, causing a spurious row advance.
     array_i64_set(g.alt_meta, 11, 0)
-    g.cursor_row = clamp(row, 0, g.rows - 1)
-    g.cursor_col = clamp(col, 0, g.cols - 1)
+    g.cursor_row = int.clamp(row, 0, g.rows - 1)
+    g.cursor_col = int.clamp(col, 0, g.cols - 1)
     g
 
 fn grid_cursor_move(var g: Grid, dr: Int, dc: Int) -> Grid
@@ -1434,8 +1424,8 @@ pub fn grid_decrc(var g: Grid) -> Grid
     let fg = array_i64_get(g.alt_meta, 5)
     let bg = array_i64_get(g.alt_meta, 6)
     let attrs = array_i64_get(g.alt_meta, 7)
-    g.cursor_row = clamp(r, 0, g.rows - 1)
-    g.cursor_col = clamp(c, 0, g.cols - 1)
+    g.cursor_row = int.clamp(r, 0, g.rows - 1)
+    g.cursor_col = int.clamp(c, 0, g.cols - 1)
     g.fg = fg
     g.bg = bg
     g.attrs = attrs
@@ -1544,8 +1534,8 @@ pub fn grid_exit_alt_screen(var g: Grid) -> Grid
         // same per-buffer semantics as on enter.
         array_i64_set(g.alt_meta, 8, 0)
         array_i64_set(g.alt_meta, 9, g.rows - 1)
-        g.cursor_row = clamp(r, 0, g.rows - 1)
-        g.cursor_col = clamp(c, 0, g.cols - 1)
+        g.cursor_row = int.clamp(r, 0, g.rows - 1)
+        g.cursor_col = int.clamp(c, 0, g.cols - 1)
         g.fg = fg
         g.bg = bg
         g.attrs = attrs
@@ -1855,12 +1845,7 @@ pub fn grid_scroll_view(g: Grid, delta: Int) -> Grid
         let current = scrollback_view_offset(g.scrollback)
         let count = scrollback_count(g.scrollback)
         let next = current + delta
-        let clamped = if next < 0
-            0
-        else if next > count
-            count
-        else
-            next
+        let clamped = int.clamp(next, 0, count)
         scrollback_set_view_offset(g.scrollback, clamped)
         g
 

@@ -1,9 +1,9 @@
 [package]
 name        = "novo-vte"
-version     = "0.5.1"
+version     = "0.5.2"
 description = "Shared xterm / VT escape-sequence parser and grid model.  novoterm and novomux consume the same parser, so a byte stream renders the same in a novomux pane inside novoterm as in one inside xterm."
 license     = "Apache-2.0"
-novo        = ">= 0.23.1"
+novo        = ">= 0.26.3"
 stability   = "beta"
 category    = "terminal"
 layer       = "host"
